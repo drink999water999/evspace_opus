@@ -1,0 +1,93 @@
+/* ============================================================
+   EVspace — Design Tokens
+   Two brand routes (data-brand) × two themes (data-theme)
+   Route "orbit" = navy + electric green
+   Route "car"   = teal + graphite
+   ============================================================ */
+
+:root {
+  /* Neutrals (shared) */
+  --surface:        #F7F9F9;
+  --surface-2:      #EDF2F2;
+  --border:         #D7E0E0;
+  --text:           #02142B;
+  --text-muted:     #5E6B75;
+  --white:          #FFFFFF;
+
+  /* Feedback (shared) */
+  --success:        #1E9E6A;
+  --success-ink:    #147A50;
+  --warning:        #C77700;
+  --danger:         #D64545;
+  --danger-ink:     #B23636;
+
+  /* Typography */
+  --font: "Inter", "Noto Sans Arabic", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", "Noto Sans Arabic", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+
+  /* Radius */
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:24px; --r-pill:999px;
+
+  /* Elevation */
+  --sh-sm: 0 1px 2px rgba(2,20,43,.06);
+  --sh-md: 0 6px 18px rgba(2,20,43,.08);
+  --sh-lg: 0 16px 40px rgba(2,20,43,.14);
+
+  --maxw: 1180px;
+  --nav-h: 64px;
+  --transition: .18s ease;
+}
+
+/* ---------- ROUTE: ORBIT (navy + green) — DEFAULT ---------- */
+:root,
+[data-brand="orbit"] {
+  --brand:        #02142B;
+  --brand-ink:    #02142B;   /* brand as text on light */
+  --brand-2:      #08DE95;   /* accent */
+  --brand-2-ink:  #047857;   /* accent as TEXT on white (AA) */
+  --brand-2-600:  #06B87C;
+  --brand-2-100:  #DAF9EC;
+  --brand-grad:   linear-gradient(135deg,#02142B 0%,#0A2445 60%,#0E3352 100%);
+  --accent-glow:  0 0 0 3px rgba(8,222,149,.35);
+  --on-brand:     #FFFFFF;   /* text on --brand fill */
+  --on-accent:    #02142B;   /* text on --brand-2 fill */
+  --ring:         rgba(8,222,149,.40);
+}
+
+/* ---------- ROUTE: CAR (teal + graphite) ---------- */
+[data-brand="car"] {
+  --brand:        #03A6AD;
+  --brand-ink:    #026E73;
+  --brand-2:      #03A6AD;
+  --brand-2-ink:  #026E73;
+  --brand-2-600:  #028A90;
+  --brand-2-100:  #D6F1F2;
+  --brand-grad:   linear-gradient(135deg,#026E73 0%,#03A6AD 70%,#25C6CD 100%);
+  --accent-glow:  0 0 0 3px rgba(3,166,173,.30);
+  --on-brand:     #FFFFFF;
+  --on-accent:    #FFFFFF;   /* car route uses darkened teal fills for white labels */
+  --ring:         rgba(3,166,173,.35);
+}
+[data-brand="car"] .btn-accent { background: var(--brand-2-ink); }   /* darkened for AA white label */
+[data-brand="car"] .btn-accent:hover { background:#025B5F; }
+
+/* ---------- THEME: DARK ---------- */
+[data-theme="dark"] {
+  --surface:    #0B1220;
+  --surface-2:  #131C2E;
+  --border:     #24304A;
+  --text:       #EAF1F8;
+  --text-muted: #9AA7B4;
+  --white:      #131C2E;      /* "card" surface in dark */
+  --sh-sm: 0 1px 2px rgba(0,0,0,.4);
+  --sh-md: 0 8px 22px rgba(0,0,0,.45);
+  --sh-lg: 0 18px 46px rgba(0,0,0,.55);
+}
+[data-theme="dark"][data-brand="orbit"] { --brand-2-ink:#3CF0AC; --brand-ink:#EAF1F8; }
+[data-theme="dark"][data-brand="car"]   { --brand-2-ink:#2CD0D8; --brand-ink:#2CD0D8; }
+[data-theme="dark"] .top-bar,
+[data-theme="dark"] .bottom-nav { background: rgba(19,28,46,.85); }

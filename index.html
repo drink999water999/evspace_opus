@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVspace — choose a brand route</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;background:#0b1220;color:#eaf1f8;padding:24px}
+  .wrap{max-width:760px;width:100%;text-align:center}
+  h1{font-family:"Space Grotesk",sans-serif;font-size:30px;margin-bottom:6px}
+  p.sub{color:#9aa7b4;margin-bottom:32px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:560px){.cards{grid-template-columns:1fr}}
+  a.card{display:block;padding:30px 22px;border-radius:20px;text-decoration:none;color:inherit;border:1px solid #24304a;background:#131c2e;transition:transform .18s,box-shadow .18s,border-color .18s}
+  a.card:hover{transform:translateY(-4px);box-shadow:0 18px 46px rgba(0,0,0,.5)}
+  .logo{height:64px;display:grid;place-items:center;margin-bottom:18px}
+  .logo img{max-height:64px;max-width:100%;object-fit:contain}
+  .name{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;margin-bottom:4px}
+  .desc{font-size:13px;color:#9aa7b4}
+  .orbit:hover{border-color:#08DE95}
+  .car{background:#f7f9f9}.car .name{color:#02142B}.car .desc{color:#5e6b75}
+  .car:hover{border-color:#03A6AD}
+  .go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:13px}
+  .orbit .go{color:#08DE95}.car .go{color:#026E73}
+  .foot{margin-top:28px;font-size:12px;color:#6c7a89}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>EVspace</h1>
+    <p class="sub">Two brand routes, one product. Pick a logo to open the app.</p>
+    <div class="cards">
+      <a class="card orbit" href="index-orbit.html">
+        <div class="logo"><img src="assets/logo-orbit.png" alt="EVspace orbit"></div>
+        <div class="name">Circular-Orbit</div>
+        <div class="desc">Navy #02142B + electric green #08DE95</div>
+        <div class="go">Open →</div>
+      </a>
+      <a class="card car" href="index-car.html">
+        <div class="logo"><img src="assets/logo-car.png" alt="EVspace car"></div>
+        <div class="name">Car-Outline</div>
+        <div class="desc">Teal #03A6AD + graphite #212224</div>
+        <div class="go">Open →</div>
+      </a>
+    </div>
+    <div class="foot">Same app, same features — only the palette and logo change (per the EVspace design system).</div>
+  </div>
+</body>
+</html>
